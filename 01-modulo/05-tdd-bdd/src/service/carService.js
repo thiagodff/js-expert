@@ -1,8 +1,14 @@
 const BaseRepository = require('../repository/base/baseRepository');
+const Tax = require('../entities/tax')
 
 class CarService {
   constructor({ cars }) {
     this.carRepository = new BaseRepository({ file: cars });
+    this.taxesBasedOnAge = Tax.taxesBasedOnAge
+    this.currencyFormat = Intl.NumberFormat('pt-br', {
+      style: 'currency',
+      currency: 'BRL',
+    })
   }
 
   getRandomPositionFromArray(list) {
@@ -24,6 +30,18 @@ class CarService {
     const car = await this.carRepository.find(carId)
 
     return car;
+  }
+
+  calculateFinalPrice(customer, carCategory, numberOfDays) {
+    const { age } = customer
+    const { price } = carCategory
+    const { then: tax } = this.taxesBasedOnAge
+      .find(tax => age >= tax.from && age <=tax.to )
+
+    const finalPrice = price * tax * numberOfDays
+    const formattedFinalPrice = this.currencyFormat.format(finalPrice)
+
+    return formattedFinalPrice
   }
 }
 

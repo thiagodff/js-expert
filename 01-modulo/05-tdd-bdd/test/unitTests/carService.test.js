@@ -75,4 +75,30 @@ describe('CarService', () => {
     // assert.deepStrictEqual(result, expected)
     expect(result).to.be.deep.equal(expected)
   })
+
+  it('given a carCategory, customer and numberOfDays it should calculate final amount in real', () => {
+    const customer = Object.create(mocks.validCustomer)
+    customer.age = 50
+
+    const carCategory = Object.create(mocks.validCarCategory)
+    carCategory.price = 37.6
+
+    const numberOfDays = 5
+
+    sandbox.stub(
+      carService,
+      "taxesBasedOnAge"
+    ).get(() => [{ from: 40, to: 50, then: 1.3 }])
+
+    // categoryPrice * tax * days
+    // 37.6 * 1.3 = 48.88 * 5 days = 244.40
+    const expected = carService.currencyFormat.format(244.40)
+    const result = carService.calculateFinalPrice(
+      customer,
+      carCategory,
+      numberOfDays,
+    )
+
+    expect(result).to.be.deep.equal(expected)
+  })
 })
