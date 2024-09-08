@@ -105,11 +105,11 @@ describe('CarService', () => {
 
   it('given a customer and a car category it should return a transaction receipt', async () => {
     const car = mocks.validCar;
-    const carCategory = Object.create({
+    const carCategory = {
       ...mocks.validCarCategory,
       price: 37.6,
       carIds: [car.id]
-    });
+    };
 
     const customer = Object.create(mocks.validCustomer);
     customer.age = 20;
