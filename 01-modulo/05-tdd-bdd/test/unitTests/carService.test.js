@@ -3,6 +3,7 @@ const { join } = require('path')
 const { expect } = require('chai')
 const sinon = require('sinon')
 
+const Transaction = require('../../src/entities/transaction')
 const CarService = require('../../src/service/carService')
 const carsDatabase = join(__dirname, '../../database', 'cars.json')
 
@@ -97,6 +98,49 @@ describe('CarService', () => {
       customer,
       carCategory,
       numberOfDays,
+    )
+
+    expect(result).to.be.deep.equal(expected)
+  })
+
+  it('given a customer and a car category it should return a transaction receipt', async () => {
+    const car = mocks.validCar;
+    const carCategory = Object.create({
+      ...mocks.validCarCategory,
+      price: 37.6,
+      carIds: [car.id]
+    });
+
+    const customer = Object.create(mocks.validCustomer);
+    customer.age = 20;
+
+    const numberOfDays = 5;
+    const dueDate = "10 de novembro de 2020"
+
+    const now = new Date(2020, 10, 5)
+    // intercept the JS Date class and return the date we want
+    sandbox.useFakeTimers(now.getTime())
+
+    // age: 20, tax: 1.1, categoryPrice: 37.6, days: 5
+    // 37.6 * 1.1 * 5 = 206.8
+    const expectedAmount = carService.currencyFormat.format(206.8)
+
+    const expected = new Transaction({
+      customer,
+      car,
+      dueDate,
+      amount: expectedAmount
+    })
+
+    sandbox.stub(
+      carService.carRepository,
+      carService.carRepository.find.name,
+    ).resolves(car)
+
+    const result = await carService.rent(
+      customer,
+      carCategory,
+      numberOfDays
     )
 
     expect(result).to.be.deep.equal(expected)

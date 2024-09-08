@@ -8,7 +8,7 @@ const DEFAULT_USER = {
 
 const routes = {
   '/contact:get': (req, res) => {
-    res.write('Contact us page')
+    res.write('Contact us page') // escreve várias vezes na resposta
     return res.end()
   },
   // curl -i -X POST localhost:3000/signin --data '{"username": "Thiago", "password": "admin"}'
