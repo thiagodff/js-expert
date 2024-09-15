@@ -35,6 +35,11 @@ export default class TerminalController {
     return new Promise(resolve => this.terminal.question(msg, resolve))
   }
 
+  updateTable(item) {
+    this.data.push(item)
+    this.print(chalkTable(this.getTableOptions(), this.data))
+  }
+
   closeTerminal() {
     // quando abrimos uma question ele acaba travando o terminal, entende que tem um processo rodando por debaixo dos panos
     // por isso precisa ser fechado

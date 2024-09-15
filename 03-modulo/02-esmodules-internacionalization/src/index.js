@@ -12,7 +12,6 @@ terminalController.initializeTerminal(database, DEFAULT_LANGUAGE)
 async function mainLoop() {
   try {
     const answer = await terminalController.question()
-    console.log('answer', answer)
 
     if (answer === STOP_TERM) {
       terminalController.closeTerminal()
@@ -20,8 +19,8 @@ async function mainLoop() {
       return
     }
 
-    const person = Person.generateInstanceFromString(answer).formatted()
-    console.log('person', person)
+    const person = Person.generateInstanceFromString(answer)
+    terminalController.updateTable(person.formatted(DEFAULT_LANGUAGE))
 
     return mainLoop()
 
