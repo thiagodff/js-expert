@@ -5,5 +5,19 @@
     "kmTraveled": 1000,
     "from": "2009-01-01",
     "to": "2019-11-26"
+  },
+  {
+    "id": "2",
+    "vehicles": ["Bike", "Aviao", "Navio"],
+    "kmTraveled": "2000000",
+    "from": "2020-01-01",
+    "to": "2024-05-14"
+  },
+  {
+    "id": "3",
+    "vehicles": ["Jetsky"],
+    "kmTraveled": "1700",
+    "from": "2023-01-01",
+    "to": "2023-03-14"
   }
 ]
